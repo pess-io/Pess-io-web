@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 216">
-  <rect width="216" height="216" rx="40" fill="#1E2A5C"/>
+  <rect width="216" height="216" rx="40" fill="#0B0C0F"/>
   <g transform="translate(13.5,0)">
-    <path fill-rule="evenodd" fill="#FFFFFF" d="M91,6 L7,56 L6,159 L33,171 L33,75 L92,41 L95,70 L63,91 L63,191 L95,210 L183,159 L183,57 Z M153,76 L155,79 L155,142 L103,174 L97,175 L94,171 L94,146 L125,126 L127,89 L148,76 Z"/>
+    <path fill-rule="evenodd" fill="#FF4D23" d="M91,6 L7,56 L6,159 L33,171 L33,75 L92,41 L95,70 L63,91 L63,191 L95,210 L183,159 L183,57 Z M153,76 L155,79 L155,142 L103,174 L97,175 L94,171 L94,146 L125,126 L127,89 L148,76 Z"/>
   </g>
 </svg>

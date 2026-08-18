@@ -15,12 +15,19 @@ Plain, dependency-free HTML/CSS/JS. No framework, no build step, no package mana
 index.html          One-page site: nav, hero, market context, positioning,
                      audience, services, why-pessio, about, contact, footer
 css/styles.css       Design tokens + all styling
-js/main.js           Page-load entrance, scroll reveal, hero parallax,
-                     nav scroll state, count-up stats, mobile menu, contact form
+js/main.js           Page-load entrance, scroll reveal, scroll-scrub scene
+                     engine, nav scroll state, count-up stats, mobile menu,
+                     contact form
 assets/              Favicons, touch icon, OG share image, web manifest
 robots.txt
 sitemap.xml
 ```
+
+## Design
+
+Ink/paper palette with a single signal-orange accent, Space Grotesk for display type paired with Inter for body copy — see the `:root` tokens at the top of `css/styles.css`.
+
+Three sections are built as pinned, scroll-scrubbed "scenes" (hero, the positioning statement, and services) for a showcase-style scroll experience on desktop: each pins in place for extra scroll distance while its content transforms, driven by a small scroll-progress engine in `js/main.js` (`initScrollScenes`) that writes `--p` / `--lp` CSS custom properties consumed by `styles.css`. This is a progressive enhancement — the HTML baseline for all three is a plain, fully-legible, normal-flow section, and the pinning/scrubbing CSS only engages behind `html.scenes-active` (added by JS unless the visitor prefers reduced motion) *and* a `min-width: 861px` media query, so mobile and reduced-motion visitors always get the plain, fully accessible version.
 
 ## Local development
 

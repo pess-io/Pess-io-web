@@ -1,7 +1,8 @@
 /* ==========================================================================
    Pessio — main.js
    Vanilla JS, no dependencies. Drives: page-load entrance, scroll reveal,
-   hero parallax/fade, nav scroll state, count-up stats, mobile menu, and
+   the pinned scroll-scrub scenes (hero / positioning / services), nav
+   scroll state + active-link tracking, count-up stats, mobile menu, and
    the contact form. Everything here is inert under prefers-reduced-motion.
    ========================================================================== */
 
@@ -46,27 +47,86 @@
   }
 
   /* ---------------------------------------------------------------------
-     Nav scroll state + hero parallax/fade
+     Scroll-scrub scenes — hero (pin + scale/fade), positioning (line-by-
+     line reveal), services (cross-fading panel switcher). Each tall
+     ".*-scene" wrapper pins a child for extra scroll distance (CSS,
+     gated behind html.scenes-active + a min-width media query); this
+     loop just computes 0-1 progress per scene and writes it to CSS
+     custom properties that styles.css consumes. Skipped entirely under
+     reduced motion, so the custom properties simply stay unset and the
+     (also skipped) pinning CSS never engages.
      -------------------------------------------------------------------- */
-  function initScrollEffects() {
-    var header = document.getElementById('site-header');
-    var hero = document.querySelector('.hero');
+  function sceneProgress(el, viewportH) {
+    var rect = el.getBoundingClientRect();
+    var total = rect.height - viewportH;
+    if (total <= 0) return 1;
+    return Math.min(Math.max(-rect.top / total, 0), 1);
+  }
+
+  // Cumulative reveal: each item gets its own slice of the scroll range,
+  // ramps 0-1 across that slice, and stays at 1 once passed. Used for the
+  // positioning statement's lines, which should stay lit once read.
+  function setCumulativeProgress(items, p) {
+    var n = items.length;
+    items.forEach(function (item, i) {
+      var start = i / n;
+      var end = (i + 1) / n;
+      var lp = (p - start) / (end - start);
+      lp = Math.min(Math.max(lp, 0), 1);
+      item.style.setProperty('--lp', lp.toFixed(3));
+    });
+  }
+
+  // Cross-fade: each item peaks at 1 in the center of its own slice and
+  // fades back to 0 for its neighbors' slices. Used for the services
+  // panel switcher, where only one panel should read as "active".
+  function setCrossfadeProgress(items, p) {
+    var n = items.length;
+    var activeIndex = Math.min(Math.floor(p * n), n - 1);
+    items.forEach(function (item, i) {
+      var center = (i + 0.5) / n;
+      var span = 1 / n;
+      var dist = (p - center) / span; // signed: negative = not yet active, positive = past
+      var lp = Math.min(Math.max(1 - Math.abs(dist) * 1.5, 0), 1);
+      // Slide the not-yet-active panel up from below and the past panel up
+      // and away, rather than leaving both pinned in the same spot — keeps
+      // overlapping text from reading as a pixel-stacked blur mid-crossfade.
+      var dy = Math.max(Math.min(-dist * 40, 40), -40);
+      item.style.setProperty('--lp', lp.toFixed(3));
+      item.style.setProperty('--dy', dy.toFixed(1));
+    });
+    return activeIndex;
+  }
+
+  function initScrollScenes() {
+    if (prefersReducedMotion) return;
+
+    var heroScene = document.querySelector('.hero-scene');
+    var linesScene = document.querySelector('.positioning-scene');
+    var lineItems = linesScene ? Array.prototype.slice.call(linesScene.querySelectorAll('.line')) : [];
+    var panelsScene = document.querySelector('.services-scene');
+    var panelItems = panelsScene ? Array.prototype.slice.call(panelsScene.querySelectorAll('.service-panel')) : [];
+    var dots = panelsScene ? Array.prototype.slice.call(panelsScene.querySelectorAll('.service-dot')) : [];
+
+    if (!heroScene && !linesScene && !panelsScene) return;
+
     var ticking = false;
 
     function update() {
       ticking = false;
+      var vh = window.innerHeight;
 
-      if (header) {
-        header.classList.toggle('scrolled', window.scrollY > 8);
+      if (heroScene) {
+        heroScene.style.setProperty('--p', sceneProgress(heroScene, vh).toFixed(3));
       }
-
-      if (hero && !prefersReducedMotion) {
-        var scrollY = window.scrollY;
-        var parallax = -Math.min(scrollY * 0.16, 90);
-        var heroHeight = hero.offsetHeight || 1;
-        var fade = Math.min(Math.max(scrollY / (heroHeight * 0.7), 0), 1);
-        hero.style.setProperty('--hero-parallax', parallax.toFixed(2));
-        hero.style.setProperty('--hero-fade', fade.toFixed(3));
+      if (linesScene && lineItems.length) {
+        setCumulativeProgress(lineItems, sceneProgress(linesScene, vh));
+      }
+      if (panelsScene && panelItems.length) {
+        var activeIndex = setCrossfadeProgress(panelItems, sceneProgress(panelsScene, vh));
+        dots.forEach(function (dot, i) {
+          dot.setAttribute('data-active', i === activeIndex ? 'true' : 'false');
+        });
       }
     }
 
@@ -80,6 +140,25 @@
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+  }
+
+  /* ---------------------------------------------------------------------
+     Nav scroll state (transparent -> solid past 8px)
+     -------------------------------------------------------------------- */
+  function initNavScrollState() {
+    var header = document.getElementById('site-header');
+    if (!header) return;
+    var ticking = false;
+
+    function update() {
+      ticking = false;
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
   /* ---------------------------------------------------------------------
@@ -292,9 +371,14 @@
      Boot
      -------------------------------------------------------------------- */
   document.addEventListener('DOMContentLoaded', function () {
+    if (!prefersReducedMotion) {
+      document.documentElement.classList.add('scenes-active');
+    }
+
     initPageLoadEntrance();
     initScrollReveal();
-    initScrollEffects();
+    initScrollScenes();
+    initNavScrollState();
     initCountUp();
     initActiveNavTracking();
     initMobileMenu();

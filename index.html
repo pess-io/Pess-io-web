@@ -26,7 +26,7 @@
   <meta name="twitter:description" content="Capital projects don't stall on engineering. They stall in the handoffs. One senior owner, from business case to full production.">
   <meta name="twitter:image" content="https://pess.io/assets/og-image.png">
 
-  <meta name="theme-color" content="#1E2A5C">
+  <meta name="theme-color" content="#0B0C0F">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -35,7 +35,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
 
@@ -87,7 +87,7 @@
         </ul>
       </nav>
 
-      <a class="btn btn-amber nav-cta" href="#contact">Get in touch</a>
+      <a class="btn btn-primary nav-cta" href="#contact">Get in touch</a>
 
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <span class="menu-icon" aria-hidden="true"></span>
@@ -101,60 +101,65 @@
         <li><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a class="btn btn-amber mobile-menu-cta" href="#contact">Get in touch</a>
+      <a class="btn btn-primary mobile-menu-cta" href="#contact">Get in touch</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-bg" aria-hidden="true">
-        <div class="hero-grid"></div>
-        <div class="hero-glow"></div>
-      </div>
-
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <p class="eyebrow reveal-onload" data-onload-order="1">Independent project management &middot; Pharma &amp; Food</p>
-          <h1 class="reveal-onload" data-onload-order="2">Capital projects don&rsquo;t stall on engineering. They stall in the handoffs.</h1>
-          <p class="hero-lead reveal-onload" data-onload-order="3">Pessio is the single, senior owner who carries your CAPEX investment from business case to full production &mdash; closing the gap between engineering, compliance, and operations that most delays actually come from.</p>
-
-          <div class="cta-row reveal-onload" data-onload-order="4">
-            <a class="btn btn-amber" href="#contact">Book an introduction call</a>
-            <a class="btn btn-outline" href="#services">View services</a>
-          </div>
-
-          <ul class="tag-strip reveal-onload" data-onload-order="5">
-            <li>CAPEX</li>
-            <li>Engineering</li>
-            <li>Operations</li>
-            <li>GMP</li>
-          </ul>
+    <!-- Hero scene: pins for extra scroll room on desktop and scales/fades
+         out via --p (see js/main.js initScrollScenes). Fully static on
+         mobile / reduced motion — see the scenes-active gate in styles.css. -->
+    <section class="hero-scene" id="top">
+      <div class="hero-pin">
+        <div class="hero-bg" aria-hidden="true">
+          <div class="hero-grid"></div>
+          <div class="hero-glow"></div>
         </div>
 
-        <aside class="proof-card reveal-onload" data-onload-order="6" aria-label="Pessio at a glance">
-          <div class="proof-item">
-            <p class="proof-value"><span class="count-up" data-count-to="7" data-decimals="0" data-prefix="" data-suffix="+ yrs">0+ yrs</span></p>
-            <p class="proof-label">Leading multidisciplinary technical projects across Pharma, Food &amp; Agro.</p>
-          </div>
-          <div class="proof-item">
-            <p class="proof-value">2 industries, 1 owner</p>
-            <p class="proof-label">CAPEX-to-operations delivery in both regulated pharma and high-throughput food manufacturing.</p>
-          </div>
-          <div class="proof-item">
-            <p class="proof-value">0 handoffs</p>
-            <p class="proof-label">One accountable person from business case through commissioning to steady-state output.</p>
-          </div>
-          <blockquote class="proof-quote">&ldquo;A project isn&rsquo;t finished when it&rsquo;s built. It&rsquo;s finished when it performs.&rdquo;</blockquote>
-        </aside>
-      </div>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <p class="eyebrow reveal-onload" data-onload-order="1">Independent project management &middot; Pharma &amp; Food</p>
+            <h1 class="reveal-onload" data-onload-order="2">Capital projects don&rsquo;t stall on engineering. They stall in the handoffs.</h1>
+            <p class="hero-lead reveal-onload" data-onload-order="3">Pessio is the single, senior owner who carries your CAPEX investment from business case to full production &mdash; closing the gap between engineering, compliance, and operations that most delays actually come from.</p>
 
-      <div class="scroll-cue" aria-hidden="true">
-        <span>Scroll</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            <div class="cta-row reveal-onload" data-onload-order="4">
+              <a class="btn btn-primary" href="#contact">Book an introduction call</a>
+              <a class="btn btn-outline" href="#services">View services</a>
+            </div>
+
+            <ul class="tag-strip reveal-onload" data-onload-order="5">
+              <li>CAPEX</li>
+              <li>Engineering</li>
+              <li>Operations</li>
+              <li>GMP</li>
+            </ul>
+          </div>
+
+          <aside class="proof-card reveal-onload" data-onload-order="6" aria-label="Pessio at a glance">
+            <div class="proof-item">
+              <p class="proof-value"><span class="count-up" data-count-to="7" data-decimals="0" data-prefix="" data-suffix="+ yrs">0+ yrs</span></p>
+              <p class="proof-label">Leading multidisciplinary technical projects across Pharma, Food &amp; Agro.</p>
+            </div>
+            <div class="proof-item">
+              <p class="proof-value">2 industries, 1 owner</p>
+              <p class="proof-label">CAPEX-to-operations delivery in both regulated pharma and high-throughput food manufacturing.</p>
+            </div>
+            <div class="proof-item">
+              <p class="proof-value">0 handoffs</p>
+              <p class="proof-label">One accountable person from business case through commissioning to steady-state output.</p>
+            </div>
+            <blockquote class="proof-quote">&ldquo;A project isn&rsquo;t finished when it&rsquo;s built. It&rsquo;s finished when it performs.&rdquo;</blockquote>
+          </aside>
+        </div>
+
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
       </div>
     </section>
 
-    <section class="market-strip panel" aria-label="Market context">
+    <section class="market-strip" aria-label="Market context">
       <div class="container market-grid">
         <div class="market-item">
           <p class="market-stat"><span class="count-up" data-count-to="7.5" data-decimals="1" data-prefix="~" data-suffix="%/yr">~0.0%/yr</span></p>
@@ -171,93 +176,138 @@
       </div>
     </section>
 
-    <section class="positioning panel">
-      <div class="container">
-        <p class="positioning-text reveal">Most CAPEX delays don&rsquo;t start on the factory floor &mdash; they start in the gap between the engineering team, the compliance function, and the people who&rsquo;ll actually run the line. Three groups, three owners, and no one accountable for the seams between them. Pessio removes the gap by being the one owner across all three, from business case to full production.</p>
+    <!-- Positioning scene: pins while each .line lights up in sequence via
+         --lp (js/main.js). Baseline: a plain, fully legible paragraph. -->
+    <section class="positioning-scene">
+      <div class="positioning-pin">
+        <div class="container">
+          <p class="positioning-text">
+            <span class="line">Most CAPEX delays don&rsquo;t start on the factory floor &mdash; </span>
+            <span class="line">they start in the gap between the engineering team, </span>
+            <span class="line">the compliance function, and the people who&rsquo;ll actually run the line. </span>
+            <span class="line">Three groups, three owners, and no one accountable for the seams between them. </span>
+            <span class="line">Pessio removes the gap by being the one owner across all three, </span>
+            <span class="line">from business case to full production.</span>
+          </p>
+        </div>
       </div>
     </section>
 
-    <section class="audience panel" id="audience">
+    <section class="audience" id="audience">
       <div class="container">
         <p class="eyebrow reveal">Who this is for</p>
         <h2 class="reveal">Built for teams with a lot riding on the next phase.</h2>
         <p class="section-intro reveal">The Dutch pharma market is growing roughly 7.5% a year, and food &amp; beverage manufacturers are under margin pressure to make every capital euro count. Both need the same scarce thing: one senior owner who can be trusted with the outcome, not just the plan.</p>
 
-        <div class="card-grid stagger">
-          <article class="card reveal">
-            <h3><span class="card-num">01</span> &middot; Pharma manufacturers &amp; CDMOs</h3>
-            <p>Running CAPEX investments &mdash; new lines, facility expansions, equipment qualification, GMP upgrades.</p>
+        <div class="row-list">
+          <article class="list-row reveal">
+            <span class="row-num">01</span>
+            <div class="row-body">
+              <h3>Pharma manufacturers &amp; CDMOs</h3>
+              <p>Running CAPEX investments &mdash; new lines, facility expansions, equipment qualification, GMP upgrades.</p>
+            </div>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">02</span> &middot; Food &amp; Agro manufacturers</h3>
-            <p>Scaling production &mdash; new lines, plant start-ups, process and equipment upgrades.</p>
+          <article class="list-row reveal">
+            <span class="row-num">02</span>
+            <div class="row-body">
+              <h3>Food &amp; Agro manufacturers</h3>
+              <p>Scaling production &mdash; new lines, plant start-ups, process and equipment upgrades.</p>
+            </div>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">03</span> &middot; Engineering &amp; process firms</h3>
-            <p>Need a senior interim PM to represent the client side or run delivery directly.</p>
+          <article class="list-row reveal">
+            <span class="row-num">03</span>
+            <div class="row-body">
+              <h3>Engineering &amp; process firms</h3>
+              <p>Need a senior interim PM to represent the client side or run delivery directly.</p>
+            </div>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">04</span> &middot; Operations leaders</h3>
-            <p>Need a program carried from blueprint to steady-state output without losing control.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="services panel" id="services">
-      <div class="container">
-        <p class="eyebrow reveal">Services</p>
-        <h2 class="reveal">Four ways to bring in Pessio.</h2>
-        <p class="section-intro reveal">Each engagement is scoped to the phase you&rsquo;re in &mdash; from first business case to steady-state operations.</p>
-
-        <div class="card-grid stagger">
-          <article class="card card--navy reveal">
-            <h3><span class="card-num">01</span> &middot; CAPEX Project Management</h3>
-            <p>Leading capital investment projects from business case through engineering, procurement, construction, and commissioning.</p>
-          </article>
-          <article class="card card--navy reveal">
-            <h3><span class="card-num">02</span> &middot; Operations Ramp-Up &amp; Operational Excellence</h3>
-            <p>Getting new or upgraded lines and facilities to target output, quality, and compliance &mdash; and keeping them there.</p>
-          </article>
-          <article class="card card--navy reveal">
-            <h3><span class="card-num">03</span> &middot; Program &amp; Change Management</h3>
-            <p>Coordinating multi-workstream programs and the organizational change that has to land alongside them.</p>
-          </article>
-          <article class="card card--navy reveal">
-            <h3><span class="card-num">04</span> &middot; Interim &amp; Fractional Leadership</h3>
-            <p>Stepping in as interim Project Manager or Operations Manager during critical phases, with immediate credibility on-site.</p>
+          <article class="list-row reveal">
+            <span class="row-num">04</span>
+            <div class="row-body">
+              <h3>Operations leaders</h3>
+              <p>Need a program carried from blueprint to steady-state output without losing control.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="why-pessio panel" id="why-pessio">
+    <!-- Services scene: pins while four full-bleed panels cross-fade via
+         --lp (js/main.js). Baseline: four panels stacked in normal flow,
+         all simultaneously legible. -->
+    <section class="services-scene" id="services">
+      <div class="services-pin">
+        <div class="container">
+          <div class="services-head">
+            <p class="eyebrow reveal">Services</p>
+            <h2 class="reveal">Four ways to bring in Pessio.</h2>
+            <p class="section-intro reveal">Each engagement is scoped to the phase you&rsquo;re in &mdash; from first business case to steady-state operations.</p>
+          </div>
+
+          <div class="service-stack">
+            <article class="service-panel">
+              <span class="service-num">01</span>
+              <h3>CAPEX Project Management</h3>
+              <p>Leading capital investment projects from business case through engineering, procurement, construction, and commissioning.</p>
+            </article>
+            <article class="service-panel">
+              <span class="service-num">02</span>
+              <h3>Operations Ramp-Up &amp; Operational Excellence</h3>
+              <p>Getting new or upgraded lines and facilities to target output, quality, and compliance &mdash; and keeping them there.</p>
+            </article>
+            <article class="service-panel">
+              <span class="service-num">03</span>
+              <h3>Program &amp; Change Management</h3>
+              <p>Coordinating multi-workstream programs and the organizational change that has to land alongside them.</p>
+            </article>
+            <article class="service-panel">
+              <span class="service-num">04</span>
+              <h3>Interim &amp; Fractional Leadership</h3>
+              <p>Stepping in as interim Project Manager or Operations Manager during critical phases, with immediate credibility on-site.</p>
+            </article>
+          </div>
+
+          <div class="service-progress" aria-hidden="true">
+            <span class="service-dot" data-index="0"></span>
+            <span class="service-dot" data-index="1"></span>
+            <span class="service-dot" data-index="2"></span>
+            <span class="service-dot" data-index="3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-pessio" id="why-pessio">
       <div class="container">
         <p class="eyebrow reveal">Why Pessio</p>
         <h2 class="reveal">What the track record actually proves.</h2>
 
-        <div class="card-grid why-grid stagger">
-          <article class="card reveal">
-            <h3><span class="card-num">01</span> &middot; Fluent where the market is thinnest</h3>
+        <div class="why-grid">
+          <article class="why-block reveal">
+            <span class="why-num">01</span>
+            <h3>Fluent where the market is thinnest</h3>
             <p>The skill combination pharma and food capital projects actually need &mdash; technical, GMP-compliant, and operational at once &mdash; is in global shortage. Pessio&rsquo;s track record sits exactly at that intersection.</p>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">02</span> &middot; One owner instead of three vendors</h3>
+          <article class="why-block reveal">
+            <span class="why-num">02</span>
+            <h3>One owner instead of three vendors</h3>
             <p>Splitting engineering, compliance, and operations across separate parties recreates the visibility gap that causes delays. Pessio is managed by the person who has to answer for all three.</p>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">03</span> &middot; Certified rigor, applied practically</h3>
+          <article class="why-block reveal">
+            <span class="why-num">03</span>
+            <h3>Certified rigor, applied practically</h3>
             <p>PRINCE2 / Agile / IPMA-aligned methodology, backed by 7+ years leading multidisciplinary technical teams.</p>
           </article>
-          <article class="card reveal">
-            <h3><span class="card-num">04</span> &middot; Senior and fast to deploy</h3>
+          <article class="why-block reveal">
+            <span class="why-num">04</span>
+            <h3>Senior and fast to deploy</h3>
             <p>No permanent-hire timeline, no bench, no account layers &mdash; independent means direct senior-level engagement from week one.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="about panel" id="about">
+    <section class="about" id="about">
       <div class="container about-grid">
         <div class="about-copy reveal">
           <p class="eyebrow">About</p>
@@ -291,7 +341,7 @@
       </div>
     </section>
 
-    <section class="contact-cta panel" id="contact">
+    <section class="contact-cta" id="contact">
       <div class="container">
         <h2 class="reveal">Got a capital project or ramp-up that needs a senior project manager?</h2>
         <p class="reveal">One who speaks both engineering and GMP &mdash; let&rsquo;s talk about where it stands and what it needs next.</p>
@@ -322,7 +372,7 @@
             <input type="text" id="cf-company-website" name="_gotcha" tabindex="-1" autocomplete="off">
           </div>
 
-          <button type="submit" class="btn btn-amber form-submit">Get in touch</button>
+          <button type="submit" class="btn btn-primary form-submit">Get in touch</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
 
