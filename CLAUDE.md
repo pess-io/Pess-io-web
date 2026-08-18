@@ -28,13 +28,15 @@ Everything lives in three files plus assets:
 
 ### The motion system (the part that's easy to break by touching one file only)
 
-The site's "Apple-style" feel comes from three coordinated pieces that all have to move together:
+The site's "Apple-style" feel comes from five coordinated pieces that all have to move together:
 
-1. **Page load**: `js/main.js` adds `.loaded` to `<body>` on a double `requestAnimationFrame`. CSS elements with `.reveal-onload` (hero content) are hidden until `body.loaded` is present, then transition in with a per-element `transition-delay` set by `data-onload-order="N"` in the HTML.
-2. **Scroll reveal**: any element with class `.reveal` starts hidden in CSS and is switched to `.in-view` once by an `IntersectionObserver` in `initScrollReveal()` — it stops observing after the first reveal, so this never re-triggers. Card grids wrap their `.reveal` children in a `.stagger` container, which staggers the transition-delay via CSS `nth-child`, not JS.
+1. **Page load**: `js/main.js` adds `.loaded` to `<body>` on a double `requestAnimationFrame`. CSS elements with `.reveal-onload` (hero content) are hidden (opacity, translateY, and a blur/scale-in) until `body.loaded` is present, then transition in with a per-element `transition-delay` set by `data-onload-order="N"` in the HTML.
+2. **Scroll reveal**: any element with class `.reveal` starts hidden in CSS (opacity 0, translateY + scale-down + blur) and is switched to `.in-view` once by an `IntersectionObserver` in `initScrollReveal()` — it stops observing after the first reveal, so this never re-triggers. Card grids wrap their `.reveal` children in a `.stagger` container, which staggers the transition-delay via CSS `nth-child`, not JS.
 3. **Hero parallax/fade**: `initScrollEffects()` writes two CSS custom properties (`--hero-parallax`, `--hero-fade`) onto `.hero` on every scroll tick (throttled via `requestAnimationFrame`); the actual transforms/opacity live in `styles.css`, keyed off those two variables. The glow's "1.6× faster than the grid" drift is a CSS `calc()` multiplier, not a second JS-computed value — don't reintroduce a second variable for it.
+4. **Section panel stacking**: every section after the hero carries a `.panel` class (`css/styles.css`, "Section panels" block) — rounded top corners, a `margin-top: calc(var(--panel-overlap) * -1)` pull-up, and a soft shadow, so each section reads as a card sliding over the one above it as you scroll. This relies on plain DOM order for the stacking (later sections paint over earlier ones automatically) — don't add `z-index` here, it isn't needed and will fight the intended order if you do. `--panel-overlap` is smaller on mobile (see the `max-width: 640px` block).
+5. **Active nav tracking**: `initActiveNavTracking()` watches every `main section[id]` with an `IntersectionObserver` keyed to the vertical center of the viewport (`rootMargin: '-45% 0px -50% 0px'`) and toggles `.active` on whichever nav link (desktop or mobile) matches the section currently there.
 
-All of the above is neutralized under `prefers-reduced-motion: reduce` in both CSS (forces full opacity / no transforms) and JS (`prefersReducedMotion` short-circuits the parallax writes and animates count-ups straight to their final value). When changing any animation, update the reduced-motion path in the same change, not as a follow-up.
+All of the above is neutralized under `prefers-reduced-motion: reduce` in both CSS (forces full opacity / no transform / no blur, drops the panel shadows) and JS (`prefersReducedMotion` short-circuits the parallax writes and animates count-ups straight to their final value). When changing any animation, update the reduced-motion path in the same change, not as a follow-up.
 
 Count-up stats (`.count-up`) are fully data-driven (`data-count-to`, `data-decimals`, `data-prefix`, `data-suffix`) — add a new animated stat by adding those attributes, not by writing new JS.
 

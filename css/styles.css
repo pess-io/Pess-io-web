@@ -23,10 +23,12 @@
   --font-body: 'Inter', 'Segoe UI', Arial, sans-serif;
 
   --ease: cubic-bezier(.16,.8,.24,1);
-  --dur-onload: 0.8s;
-  --dur-reveal: 0.75s;
+  --dur-onload: 0.9s;
+  --dur-reveal: 0.95s;
   --dur-hover: 0.35s;
   --dur-nav: 0.45s;
+
+  --panel-overlap: 28px;
 }
 
 /* ---------- Reset ---------- */
@@ -174,7 +176,7 @@ h1, h2, h3 {
   border-bottom: 2px solid transparent;
   transition: color var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease);
 }
-.nav-links a:hover, .nav-links a:focus-visible { color: var(--white); border-color: var(--amber); }
+.nav-links a:hover, .nav-links a:focus-visible, .nav-links a.active { color: var(--white); border-color: var(--amber); }
 .nav-cta { margin-left: auto; }
 
 .menu-toggle {
@@ -217,7 +219,9 @@ h1, h2, h3 {
   font-weight: 600;
   color: var(--white);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: color var(--dur-hover) var(--ease);
 }
+.mobile-menu-links a.active { color: var(--amber); }
 .mobile-menu-cta { align-self: flex-start; }
 
 @media (max-width: 860px) {
@@ -361,6 +365,20 @@ h1, h2, h3 {
   50% { transform: translateY(6px); }
 }
 @media (max-width: 860px) { .scroll-cue { display: none; } }
+
+/* ==========================================================================
+   Section panels — every section after the hero rides up over the one
+   before it as it scrolls into place: rounded top edge, negative margin
+   to create the overlap, soft shadow to sell the depth. Later sections
+   paint after earlier ones in normal document order, so no z-index
+   bookkeeping is needed for the layering to read correctly.
+   ========================================================================== */
+.panel {
+  position: relative;
+  margin-top: calc(var(--panel-overlap) * -1);
+  border-radius: var(--panel-overlap) var(--panel-overlap) 0 0;
+  box-shadow: 0 calc(var(--panel-overlap) * -1) 48px calc(var(--panel-overlap) * -1) rgba(9, 14, 33, 0.18);
+}
 
 /* ==========================================================================
    Market strip
@@ -560,10 +578,12 @@ h1, h2, h3 {
    ========================================================================== */
 .reveal-onload {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity var(--dur-onload) var(--ease), transform var(--dur-onload) var(--ease);
+  transform: translateY(22px) scale(0.98);
+  filter: blur(5px);
+  transition: opacity var(--dur-onload) var(--ease), transform var(--dur-onload) var(--ease),
+    filter var(--dur-onload) var(--ease);
 }
-body.loaded .reveal-onload { opacity: 1; transform: translateY(0); }
+body.loaded .reveal-onload { opacity: 1; transform: none; filter: blur(0); }
 body.loaded .reveal-onload[data-onload-order="1"] { transition-delay: 0.00s; }
 body.loaded .reveal-onload[data-onload-order="2"] { transition-delay: 0.08s; }
 body.loaded .reveal-onload[data-onload-order="3"] { transition-delay: 0.16s; }
@@ -573,10 +593,12 @@ body.loaded .reveal-onload[data-onload-order="6"] { transition-delay: 0.18s; }
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease);
+  transform: translateY(32px) scale(0.97);
+  filter: blur(6px);
+  transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease),
+    filter var(--dur-reveal) var(--ease);
 }
-.reveal.in-view { opacity: 1; transform: translateY(0); }
+.reveal.in-view { opacity: 1; transform: none; filter: blur(0); }
 
 .stagger > .reveal:nth-child(1) { transition-delay: 0.04s; }
 .stagger > .reveal:nth-child(2) { transition-delay: 0.13s; }
@@ -594,6 +616,7 @@ body.loaded .reveal-onload[data-onload-order="6"] { transition-delay: 0.18s; }
 }
 
 @media (max-width: 640px) {
+  :root { --panel-overlap: 18px; }
   .container { padding: 0 20px; }
   .hero { padding: calc(var(--header-h) + 64px) 0 88px; }
   .cta-row { flex-direction: column; align-items: stretch; }
@@ -613,8 +636,10 @@ body.loaded .reveal-onload[data-onload-order="6"] { transition-delay: 0.18s; }
   .reveal-onload, .reveal {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
+  .panel { box-shadow: none; }
   .hero-inner { opacity: 1 !important; transform: none !important; }
   .hero-grid, .hero-glow { transform: none !important; }
   .scroll-cue svg { animation: none; }

@@ -145,6 +145,33 @@
   }
 
   /* ---------------------------------------------------------------------
+     Active nav-link tracking — highlights the nav link for whichever
+     section currently sits at the vertical center of the viewport.
+     -------------------------------------------------------------------- */
+  function initActiveNavTracking() {
+    var sections = document.querySelectorAll('main section[id]');
+    var navLinks = document.querySelectorAll('.nav-links a, .mobile-menu-links a');
+    if (!sections.length || !navLinks.length || !('IntersectionObserver' in window)) return;
+
+    var linksByHash = {};
+    navLinks.forEach(function (link) {
+      var hash = link.getAttribute('href');
+      if (!linksByHash[hash]) linksByHash[hash] = [];
+      linksByHash[hash].push(link);
+    });
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var links = linksByHash['#' + entry.target.id];
+        if (!links) return;
+        links.forEach(function (link) { link.classList.toggle('active', entry.isIntersecting); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (section) { observer.observe(section); });
+  }
+
+  /* ---------------------------------------------------------------------
      Mobile menu
      -------------------------------------------------------------------- */
   function initMobileMenu() {
@@ -269,6 +296,7 @@
     initScrollReveal();
     initScrollEffects();
     initCountUp();
+    initActiveNavTracking();
     initMobileMenu();
     initContactForm();
   });
